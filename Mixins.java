@@ -8,6 +8,8 @@
 
 import java.util.List;
 import java.util.ArrayList;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 
 interface Entity {
     public int getId();
@@ -29,10 +31,14 @@ class TaggableImpl implements Taggable {
     public void addTag(int tagId) {
         int id = target.getId();
         int kind = target.getKind();
-        System.out.println("insert into ... values "
-                + id + ", "
-                + kind + ", "
-                + tagId + ")");
+        // Use parameterized query to prevent SQL injection
+        // PreparedStatement ps = conn.prepareStatement(
+        //     "INSERT INTO entity_tags (entity_id, entity_kind, tag_id) VALUES (?, ?, ?)");
+        // ps.setInt(1, id);
+        // ps.setInt(2, kind);
+        // ps.setInt(3, tagId);
+        // ps.executeUpdate();
+        System.out.println("INSERT INTO entity_tags (entity_id, entity_kind, tag_id) VALUES (" + id + ", " + kind + ", " + tagId + ")");
     }
 
     public ArrayList<Integer> getTags() {

@@ -10,7 +10,7 @@ int main()
 {
     char ress[2048];
     int x, y;
-    scanf("%s", ress);
+    scanf("%2047s", ress);
     scanf("%d %d", &x, &y);
 
     // 学习一下 sscanf 可以方便处理 ress 字符串
