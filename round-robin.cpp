@@ -8,15 +8,15 @@ int main() {
   // 输入代码 
   scanf("%d", &n);
   for(i = 0; i < n; i+=1)
-    scanf("%s", teams[i]);
-  gets(teams[999]);
+    scanf("%49s", teams[i]);
+  fgets(teams[999], sizeof(teams[999]), stdin);
   for(i = 0; i < n*(n-1)/2; i+=1) { 
     char match[1000];
     char t1[50], t2[50];
     int s1, s2, j = 0;
     int t1_index, t2_index;
     //scanf("%s", match);
-    gets(match);
+    fgets(match, sizeof(match), stdin);
     printf("%s\n", match);
     while(match[j] != 0) {
       if (match[j] == '-' || match[j] == ':')
@@ -25,7 +25,7 @@ int main() {
 	}
 	// printf("%s\n", match);
     // 不断地累积积分和净得分 
-    sscanf(match, "%s %s %d %d", t1, t2, &s1, &s2);
+    sscanf(match, "%49s %49s %d %d", t1, t2, &s1, &s2);
     printf("%s vs. %s == %d vs. %d \n", t1, t2, s1, s2);
     for(j = 0; j < n; j += 1) {
       if (strcmp(teams[j], t1) == 0)
